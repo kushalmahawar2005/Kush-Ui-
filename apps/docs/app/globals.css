@@ -1,0 +1,134 @@
+@import "tailwindcss";
+
+@source "../../../packages/core/src/**/*.tsx";
+@source "../../../packages/core/src/**/*.ts";
+
+@theme {
+  --color-kush-bg: #080808;
+  --color-kush-surface: #111111;
+  --color-kush-surface-2: #1a1a1a;
+  --color-kush-border: #222222;
+  --color-kush-border-subtle: #181818;
+  --color-kush-primary: #ffffff;
+  --color-kush-accent: #7c6aff;
+  --color-kush-accent-glow: rgba(124, 106, 255, 0.15);
+  --color-kush-muted: #666666;
+  --color-kush-muted-2: #444444;
+  --color-kush-success: #22c55e;
+  --color-kush-warning: #f59e0b;
+  --color-kush-danger: #ef4444;
+
+  --font-sans: var(--font-body);
+  --font-body: var(--font-flama), "DM Sans", sans-serif;
+  --font-display: var(--font-flama), "Syne", sans-serif;
+  --font-mono: var(--font-mono), "JetBrains Mono", monospace;
+  --font-heading: var(--font-display);
+
+  --animate-glow-pulse: glow-pulse 3s infinite alternate;
+
+  @keyframes glow-pulse {
+    0% {
+      box-shadow: 0 0 5px rgba(124, 106, 255, 0.1), 0 0 10px rgba(124, 106, 255, 0.05);
+    }
+    100% {
+      box-shadow: 0 0 15px rgba(124, 106, 255, 0.4), 0 0 25px rgba(124, 106, 255, 0.2);
+    }
+  }
+}
+
+/* Glassmorphism base styling */
+.kush-glass {
+  background: rgba(17, 17, 17, 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.kush-glass-hover:hover {
+  background: rgba(20, 20, 20, 0.8);
+  border-color: rgba(124, 106, 255, 0.3);
+  box-shadow: 0 0 20px rgba(124, 106, 255, 0.1);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+body {
+  background-color: #080808;
+  color: #ffffff;
+  min-height: 100vh;
+}
+
+@keyframes kush-shimmer-slide {
+  0% { background-position: 0% center; }
+  100% { background-position: 200% center; }
+}
+.kush-shimmer { animation: kush-shimmer-slide 4s linear infinite; }
+.kush-shimmer-slow { animation: kush-shimmer-slide 7s linear infinite; }
+.kush-shimmer-fast { animation: kush-shimmer-slide 2.5s linear infinite; }
+
+@keyframes kush-marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.kush-marquee-track {
+  animation: kush-marquee var(--marquee-duration, 28s) linear infinite;
+  width: max-content;
+}
+.kush-marquee-reverse { animation-direction: reverse; }
+
+@keyframes kush-aurora-rotate {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+.kush-aurora-spin { animation: kush-aurora-rotate 4s linear infinite; }
+.kush-aurora { animation-duration: 4s; }
+.kush-aurora-slow { animation-duration: 8s; }
+.kush-aurora-fast { animation-duration: 2s; }
+
+.kush-skeleton-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.08), transparent);
+  animation: kush-skeleton 1.8s ease-in-out infinite;
+}
+@keyframes kush-skeleton {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+@keyframes kush-progress-slide {
+  0% { left: -33%; }
+  100% { left: 100%; }
+}
+.kush-progress-indeterminate {
+  animation: kush-progress-slide 1.4s ease-in-out infinite;
+}
+
+@keyframes kush-orbit-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+.kush-orbit { animation: kush-orbit-spin 12s linear infinite; }
+.kush-orbit-slow { animation: kush-orbit-spin 24s linear infinite; }
+.kush-orbit-fast { animation: kush-orbit-spin 6s linear infinite; }
+
+.kush-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 128px 128px;
+}
+
+@keyframes kush-noise-drift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-2%, 2%) scale(1.05); }
+}
+.kush-noise-mesh {
+  animation: kush-noise-drift 8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

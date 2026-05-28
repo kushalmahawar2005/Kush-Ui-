@@ -1,0 +1,14 @@
+{
+  "button": {
+    "name": "button",
+    "dependencies": ["framer-motion", "lucide-react"],
+    "registryDependencies": [],
+    "files": []
+  },
+  "spotlight-card": {
+    "name": "spotlight-card",
+    "dependencies": ["framer-motion"],
+    "registryDependencies": [],
+    "files": []
+  }
+}

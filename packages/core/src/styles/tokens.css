@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+@theme {
+  --color-kush-bg: #080808;
+  --color-kush-surface: #111111;
+  --color-kush-surface-2: #1a1a1a;
+  --color-kush-border: #222222;
+  --color-kush-border-subtle: #181818;
+  --color-kush-primary: #ffffff;
+  --color-kush-accent: #7c6aff;
+  --color-kush-accent-glow: rgba(124, 106, 255, 0.15);
+  --color-kush-muted: #666666;
+  --color-kush-muted-2: #444444;
+  --color-kush-success: #22c55e;
+  --color-kush-warning: #f59e0b;
+  --color-kush-danger: #ef4444;
+
+  --radius-kush-sm: 6px;
+  --radius-kush-md: 12px;
+  --radius-kush-lg: 20px;
+  --radius-kush-xl: 32px;
+
+  --font-display: var(--font-flama, "Syne"), sans-serif;
+  --font-body: var(--font-flama, "DM Sans"), sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  --font-sans: var(--font-body);
+  --font-heading: var(--font-display);
+
+  --animate-glow-pulse: glow-pulse 3s infinite alternate;
+
+  @keyframes glow-pulse {
+    0% {
+      box-shadow: 0 0 5px rgba(124, 106, 255, 0.1), 0 0 10px rgba(124, 106, 255, 0.05);
+    }
+    100% {
+      box-shadow: 0 0 15px rgba(124, 106, 255, 0.4), 0 0 25px rgba(124, 106, 255, 0.2);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

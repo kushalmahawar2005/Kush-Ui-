@@ -1,0 +1,9 @@
+{
+  "name": "@kush-ui/templates",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@kush-ui/core": "workspace:*"
+  }
+}
